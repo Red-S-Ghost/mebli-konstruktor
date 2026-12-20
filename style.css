@@ -35,7 +35,7 @@ header nav{font-size:14px;gap:clamp(14px,2.4vw,35px)}
 header nav a[aria-current=page]{box-shadow:inset 0 -1px var(--green)}
 .tools button{min-width:44px;height:44px}
 .hero{display:block;position:relative;isolation:isolate;min-height:0;border:0;padding:clamp(48px,7vw,95px) 0 clamp(32px,5vw,70px)}
-.hero::after{content:"";pointer-events:none;z-index:-1;position:absolute;inset:0 0 -15px auto;width:min(58%,650px);background:url("./woodgrain.svg") right center/contain no-repeat;opacity:var(--linework)}
+.hero::after{content:"";pointer-events:none;z-index:-1;position:absolute;inset:0 0 -15px auto;width:min(58%,650px);background:url("./woodgrain.svg?v=20261220-2") right center/contain no-repeat;opacity:var(--linework)}
 .hero h1{font:normal clamp(70px,10.9vw,152px)/.81 var(--serif);letter-spacing:-.081em;margin:clamp(24px,3.3vw,44px) 0 clamp(25px,3.8vw,48px)}
 .hero h1 em{font:italic .91em/.92 var(--serif);color:var(--ink);letter-spacing:-.082em}
 .eyebrow,.kicker,.chaptercode,.meta{letter-spacing:.075em}
@@ -118,3 +118,9 @@ footer{border-top:1px solid var(--line)}
 .quick-topics a:hover{text-decoration:underline;text-underline-offset:3px}
 .intro-strip+.quick-topics{margin-top:-8px}
 @media(max-width:690px){.quick-topics{gap:0 14px;margin-bottom:17px}.quick-topics a{font-size:13px;padding:8px 0}}
+
+/* Room for the complete Ukrainian wordmark at narrow widths. */
+.lockup{font-size:clamp(24px,2.3vw,32px)}
+.lockup svg{flex-shrink:0}
+@media(max-width:690px){.lockup{font-size:clamp(19px,4.9vw,25px);gap:7px}}
+@media(max-width:390px){.lockup svg{width:20px;height:23px}}
