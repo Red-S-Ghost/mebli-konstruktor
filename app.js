@@ -34,10 +34,12 @@ function studySketch(id){return '<svg class="study-sketch" viewBox="0 0 335 207"
 function factoryCard(a,i){return '<a class="factory-card" href="'+u(a)+'"><span class="kicker">'+zero(i+1)+' / '+h(sectionLabel(a.section))+'</span><i class="diag" aria-hidden="true"></i><div class="study-print">'+studySketch(a.id)+'</div><h3>'+h(a.title)+'</h3><p>'+h(a.factoryExample||a.summary)+'</p></a>'}
 function homeFactory(){if(!picks.length)return '';const top=['factory-sizing','cnc-chain'].map(id=>picks.find(a=>a.id===id)).filter(Boolean),rest=picks.filter(a=>!top.includes(a));return '<section class="factory-band" aria-labelledby="home-factory"><div class="secbar"><div><div class="kicker">01 / Виробничий довідник</div><h2 id="home-factory">Робочі приклади</h2></div><a href="#/factory" class="link">Усі правила <i class="diag" aria-hidden="true"></i></a></div><div class="factory-grid">'+[...top,...rest].map(factoryCard).join('')+'</div></section>'}
 function factoryPage(){return heading('Цех / Довідник','Виробничі правила','Знайдіть розмір, обробку, вузол або перевірку скрипту. Матеріали відділяють виробничі норми від прикладів та технічних можливостей.')+topicLinks()+refLookup('Наприклад: припуск, ДВП, XNC…')}
-const kindNames={model:'Розбір моделі',case:'Розібраний приклад',norm:'Виробнича норма',script:'Скрипт перевірки',tech:'Технічна довідка',base:'Огляд і приклади'};
-const kindTabs={model:'Розбори моделей',case:'Розібрані приклади',norm:'Виробничі норми',script:'Скрипт перевірки',tech:'Технічна довідка',base:'Огляди й приклади'};
-const kindText=a=>a.id==='script-wardrobe-depth'?'Ручна перевірка (не перевіряє скрипт)':kindNames[kindOf(a)];
-const kindOf=a=>/^(norm|script|tech|case|model)-/.exec(a.id)?.[1]||'base';
+const kindNames={model:'Розбір моделі',case:'Розібраний приклад',norm:'Виробнича норма',script:'Скрипт перевірки',manual:'Ручна перевірка (не перевіряє скрипт)',tech:'Технічна довідка',base:'Огляд і приклади'};
+const kindTabs={model:'Розбори моделей',case:'Розібрані приклади',norm:'Виробничі норми',script:'Скрипт перевірки',manual:'Ручна перевірка',tech:'Технічна довідка',base:'Огляди й приклади'};
+// Published links are stable; this legacy slug is a manual check, not an automated one.
+const kindOverrides=new Map([['script-wardrobe-depth','manual']]);
+const kindOf=a=>kindOverrides.get(a.id)||/^(norm|script|tech|case|model)-/.exec(a.id)?.[1]||'base';
+const kindText=a=>kindNames[kindOf(a)];
 const families=[
  {id:'wardrobes',title:'Шафи',desc:'Наповнення, навіска, внутрішня глибина, відкривання та задні стінки.',seeds:['norm-wardrobe','script-wardrobe-depth','shelving-dvp','fittings-factory','mirrors','assembly','case-mirror-faces']},
  {id:'kitchens',title:'Кухні',desc:'Перевірки корпусу, фасаду, підвішування, присадки й доступу під час складання.',seeds:['norm-kitchen','hardware','fixed-geometry','panel-standard','assembly']},
@@ -60,7 +62,7 @@ function familyUrl(f){return '#/products'+(f?'/'+encodeURIComponent(f.id):'')}
 function familyWeight(f,a){
   const source=kindOf(a),i=f.seeds.indexOf(a.id);
   if(source==='norm'&&i>=0)return 200-i;
-  return ({model:95,case:65,norm:55,script:35,tech:23,base:10})[source]+(i>=0?3:0);
+  return ({model:95,case:65,norm:55,script:35,manual:35,tech:23,base:10})[source]+(i>=0?3:0);
 }
 
 function productLinks(a){
